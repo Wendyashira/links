@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wendy Yashira: señal glitch</title>
+<meta name="claude:search" content="Web interactiva de Wendy Yashira con estética glitch cyberpunk. Reúne proyectos, música y enlaces, presenta servicios creativos con un formulario por correo y permite dejar un mensaje por correo.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Space+Grotesk:wght@400;700&display=swap');
+:root{color-scheme:dark;--bg:#0d0221;--ink:#eef;--m:#ff2bd6;--c:#00f0ff;--a:#d4ff00;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg) linear-gradient(#00f0ff12 1px,transparent 1px) 0 0/100% 28px;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+main{max-width:760px;margin:auto;padding:24px 16px 60px}
+h1,.big{font:400 clamp(2.5rem,12vw,5rem)/1 'Rubik Glitch',Impact,sans-serif;text-shadow:4px 0 var(--m),-4px 0 var(--c);margin:8px 0;overflow-wrap:anywhere}
+h2{margin:24px 0 8px;color:var(--c)}
+button,.go,input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--c);padding:9px 12px}
+button,.go{cursor:pointer;font-weight:700;text-decoration:none}
+button:hover,.go:hover,[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#0d0221}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#links .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+#links button{padding:16px 8px;box-shadow:6px 6px 0 var(--m)}
+#links button:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--a)}
+#links button i{display:block;font-style:normal;font-size:1.7rem}
+#win{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:8;background:#0d0221f2;border:2px solid var(--m);box-shadow:0 0 30px #ff2bd677;padding:12px 16px}
+#win h2{margin:0}
+label{display:block;margin:10px 0}label>*{width:100%}
+.tear{animation:t .35s steps(2)}@keyframes t{25%{transform:translate(-10px,2px);filter:hue-rotate(120deg)}60%{transform:translate(8px,-2px) skewX(7deg)}}
+@keyframes bob{to{transform:translate(5px,-12px)}}
+@media(prefers-reduced-motion:reduce){.tear{animation:none}#links button{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app">
+<h1>Wendy Yashira</h1>
+<p lang="en">Multidisciplinary artist, editor and educator. Working across poetry, videopoetry, sound, digital art, experimental literature, independent publishing and creative technologies.</p>
+<p style="color:var(--a);font-weight:700;letter-spacing:.08em">POETRY · NET ART · PUBLISHING · SOUND · EDUCATION · VIDEOPOETRY · DIY CULTURES</p>
+<p>De la idea a la práctica.</p>
+<button id="snd">Activar sonido 🔊</button>
+<nav id="nav"></nav>
+<section data-t="Archivo"><p>Toca una señal para abrirla.</p><div id="links"></div><div id="win" aria-live="polite" hidden></div></section>
+<section data-t="Servicios" hidden>
+<h2>Una propuesta abierta</h2>
+<p>Puedes llegar con una idea inicial o con un proyecto en marcha. Sesiones online o presenciales según disponibilidad. Fechas, duración y presupuesto se acuerdan por correo.</p>
+<p><b>One-to-one, colectivos, workshops, asesorías y servicios creativos</b> para artistas, editoras/es, músicas/os, estudiantes, colectivos y espacios culturales.</p>
+<p>Webs interactivas, libros y fanzines electrónicos, arte digital, regalos digitales y portafolios. Dirección artística y editorial, diseño creativo para redes sociales y eventos, creación de contenido, community management y conceptualización de proyectos culturales, artísticos o editoriales. Con @lumpéricaeditorial, @wyashira y @studio_hypertext.</p>
+<h2>Cuéntame qué te gustaría hacer</h2>
+<label>Tu nombre o colectivo <input id="fn"></label>
+<label>Tu correo <input id="fm" type="email"></label>
+<label>Área <select id="fa"><option>Música y sonido<option>Portafolios y webs<option>Videopoesía y audiovisual<option>Proyectos digitales / net art<option>Fanzines y autoedición<option>Encuadernación y libros de artista<option>Edición y publicación<option>Dirección artística y editorial<option>Diseño creativo para redes sociales y eventos<option>Creación de contenido<option>Community management<option>Concepto de proyecto cultural, artístico o editorial<option>Otra práctica / idea</select></label>
+<label>¿Qué te gustaría desarrollar? <textarea id="fq" rows="4"></textarea></label>
+<a class="go" id="mail" href="mailto:lumpericacreativeworks@gmail.com">Preparar mi propuesta por correo</a>
+<p>Se abrirá tu aplicación de correo con el mensaje listo: solo falta darle a Enviar. Si no se abre, escribe a lumpericacreativeworks@gmail.com</p>
+</section>
+<section data-t="Escríbeme" hidden>
+<h2>Déjame un mensaje 💌</h2>
+<p>Un saludo, una idea o lo que quieras contarme.</p>
+<label>Tu nombre <input id="para"></label>
+<label>Tu mensaje <textarea id="msg" rows="5"></textarea></label>
+<a class="go" id="send" href="mailto:lumpericacreativeworks@gmail.com">Enviar por correo</a> <button id="copy">Copiar mensaje</button>
+<p id="note" role="status">Se abrirá tu correo: solo falta darle a Enviar. Si no se abre, copia el mensaje y mándalo a lumpericacreativeworks@gmail.com</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+[["Wendy Yashira", [["Ecosistema digital", "Mi web de proyectos", "wendyashira.github.io/wendy-yashira-digital-ecosystem/", "🌐"], ["Linktree", "Explora mis proyectos artísticos y editoriales", "linktr.ee/wendy.yashira", "🔗"], ["Behance", "Dirección artística digital y diseño", "www.behance.net/wendy-yashira", "🎨"], ["Cyborg Shakti", "Proyecto en Tumblr", "cyborgshakti.tumblr.com", "🤖"], ["SoundCloud", "Piezas sonoras", "soundcloud.com/wendyashira", "🎛️"], ["Bandcamp", "Creaciones sonoras", "wendyashira.bandcamp.com", "🎧"], ["Substack de Wendy", "Newsletter", "wendyyashira.substack.com", "✉️"], ["TikTok", "@wendy.yashira", "www.tiktok.com/@wendy.yashira", "📱"], ["Instagram", "@wyashira", "instagram.com/wyashira", "📷"]]], ["Lumpérica Editorial", [["Talleres y asesorías", "Informes e inscripciones a talleres, asesorías y servicios", "docs.google.com/forms/d/e/1FAIpQLSfI76loBlXJngxb7STCAAA1KEkqcmYdllrZRP64E9aZOlEalA/viewform", "📝"], ["Membresía anual", "Membresía anual de edición, literatura y arte digital", "docs.google.com/forms/d/e/1FAIpQLSdG-rEmR6aDt_pgoWLYifpmTHN38e5-VfulUWL_t7h_HYElhg/viewform", "📚"], ["Canal de WhatsApp", "Novedades de la editorial", "www.whatsapp.com/channel/0029Vb9inj2JUM2hIfF2QR3C", "💬"], ["Substack editorial", "@lumpericaeditorial", "substack.com/@lumpericaeditorial", "📰"], ["Gamebook", "Edición artesanal y electrónica", "lumperica-editorial.itch.io/gamebook-sobre-edicin-artesanalelectrnica", "🕹️"], ["Instagram", "@lumpericaeditorial", "www.instagram.com/lumpericaeditorial/", "📷"], ["Discord", "Comunidad de la editorial", "discord.gg/nrjbpyBP", "👾"], ["YouTube", "Lumpérica Editorial", "www.youtube.com/@lumpericaeditorial", "📼"], ["TikTok", "@lumpericaeditorial", "www.tiktok.com/@lumpericaeditorial", "📱"], ["Todos los enlaces", "Lumpérica en atom.bio", "www.atom.bio/lumpericaeditorial", "🪐"]]], ["Lang Practice Lab", [["Clases de idiomas", "Francés, español e inglés: inscripciones", "docs.google.com/forms/d/e/1FAIpQLSfMkD-ngWEJD8Ca0uMwTTfUxceufnOOxwsFwcFsdd4r7KjHWQ/viewform", "🗣️"], ["Membresía de francés", "Membresía anual", "docs.google.com/forms/d/e/1FAIpQLScmt-uk9DeRyXCBlEFvGgcrYPS_IA1_tEP7u3wnWXpKQcL8-g/viewform", "🥐"], ["Canal de WhatsApp", "Novedades de Lang Practice Lab", "www.whatsapp.com/channel/0029Vb9aPdn9MF8wZQseLT0C", "💬"], ["Discord", "Club de idiomas: lecturas, recursos y ejercicios en francés e inglés", "discord.com/channels/1518977647298875474/1518977648196587535", "👾"], ["TikTok", "@langpracticelab", "www.tiktok.com/@langpracticelab", "📱"], ["Instagram", "@langpracticelab", "www.instagram.com/langpracticelab/", "📷"]]], ["Studio Hypertext", [["Instagram", "@studio_hypertext", "www.instagram.com/studio_hypertext/", "📷"], ["Substack", "@studiohypertext", "substack.com/@studiohypertext", "📰"]]], ["Apoya los proyectos", [["Ko-fi", "Crear en conjunto", "ko-fi.com/wyashira", "☕"], ["PayPal", "Colabora con los proyectos", "www.paypal.com/paypalme/wendyashira", "💖"]]]].forEach(([title,list])=>{
+ const head=document.createElement('h2'),grid=document.createElement('div');head.textContent=title;grid.className='g';$('links').append(head,grid);
+ list.forEach(([n,t,u,ic],k)=>{
+ const b=document.createElement('button'),i=document.createElement('i');i.textContent=ic;b.append(i,n);
+ b.onclick=()=>{
+  const r=b.getBoundingClientRect();boom(k%4,r.left+r.width/2,r.top+r.height/2);blip(1+k%4);tear();
+  const h=document.createElement('h2'),p=document.createElement('p'),a=document.createElement('a');h.textContent=ic+' '+n;p.textContent=t;a.textContent='Abrir '+n;a.href='https://'+u;a.target='_blank';a.rel='noopener';a.className='go';$('win').replaceChildren(h,p,a);$('win').hidden=false};
+ grid.append(b)})});
+let ac,on=false;
+function blip(p=1){if(!on)return;for(let i=0;i<8;i++){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.04;o.type=i%2?'square':'sawtooth';o.frequency.value=(60+Math.random()*900)*(typeof p==='number'?p:1);g.gain.setValueAtTime(.06,s);g.gain.setValueAtTime(0,s+.03);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.04)}}
+function tear(){const m=$('app');m.classList.remove('tear');void m.offsetWidth;m.classList.add('tear')}
+let timer,master,step=0,next=0;
+function note(f,t,len,type,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(master);o.start(t);o.stop(t+len)}
+function music(){while(next<ac.currentTime+.3){const s=step%16,part=Math.floor(step/32)%4,root=[110,87.3,130.8,98][Math.floor(step/16)%4];
+ if(s%4==0)note(55,next,.18,'sine',.25);
+ if(s%2==0)note(root*[1,2,1.5,2,1,3,1.5,2][s/2],next,.16,'square',.035);
+ if(s==0)[2,2.4,3].forEach(m=>note(root*m,next,2.2,'triangle',.04));
+ if(part>0&&(s*7+part)%5==0)note(root*[4,4.8,6,8][(step*3)%4],next,.3,'sine',.07);
+ if(part>1&&Math.random()<.18)note(1500+Math.random()*4000,next,.03,'sawtooth',.04);
+ step++;next+=.14}}
+$('snd').onclick=()=>{ac=ac||new AudioContext();ac.resume();on=!on;$('snd').textContent=on?'Silenciar 🔇':'Activar sonido 🔊';
+ if(on){master=ac.createGain();master.connect(ac.destination);step=0;next=ac.currentTime+.05;music();timer=setInterval(music,100)}else{clearInterval(timer);master.disconnect()}};
+const secs=[...document.querySelectorAll('section')];
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.setAttribute('aria-pressed',!i);
+ b.onclick=()=>{secs.forEach(x=>x.hidden=x!==s);[...$('nav').children].forEach(x=>x.setAttribute('aria-pressed',x===b));blip();tear()};$('nav').append(b)});
+$('mail').onclick=()=>{$('mail').href='mailto:lumpericacreativeworks@gmail.com?subject='+encodeURIComponent('Propuesta: '+$('fa').value)+'&body='+encodeURIComponent($('fq').value+'\n\n'+$('fn').value+' '+$('fm').value)};
+const c=$('fx'),x=c.getContext('2d'),cols=['#00f0ff','#ff2bd6','#d4ff00','#fff'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+const snow=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.01+Math.random()*.03,s:2+Math.random()*6}));
+function boom(type,px,py){if(still)return;for(let i=0;i<48;i++){const a=i/48*6.283,v=type==0?6:1+Math.random()*7;
+ sp.push(type==2?{x:px+Math.random()*160-80,y:py-80,dx:0,dy:4+Math.random()*7,l:45,c:cols[2],w:3,h:18}:type==3?{x:0,y:py+Math.random()*120-60,dx:Math.random()*30,dy:0,l:22,c:cols[i%3],w:90,h:4}:{x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:40,c:cols[i%4],w:type?7:4,h:type?7:4})}}
+let sp=[];
+const spark=e=>{for(let i=0;i<4;i++)sp.push({x:e.clientX,y:e.clientY,dx:Math.random()*6-3,dy:Math.random()*6-3,l:30,c:cols[i]})};
+if(!still){addEventListener('pointermove',spark);addEventListener('pointerdown',spark);
+(function f(){x.clearRect(0,0,c.width,c.height);const now=performance.now()/1000;
+ snow.forEach((p,i)=>{const r=p.s*Math.abs(Math.sin(now*(.5+p.v*40)+i));x.fillStyle=cols[i%4];x.fillRect(p.x*c.width-r,p.y*c.height,r*2,1);x.fillRect(p.x*c.width,p.y*c.height-r,1,r*2)});
+ sp=sp.filter(p=>p.l-->0);sp.forEach(p=>{p.x+=p.dx;p.y+=p.dy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.w||p.l/4,p.h||3)});
+ requestAnimationFrame(f)})()}
+const text=()=>$('msg').value+'\n\n'+$('para').value;
+$('send').onclick=e=>{$('send').href='mailto:lumpericacreativeworks@gmail.com?subject='+encodeURIComponent('Mensaje desde tu web')+'&body='+encodeURIComponent(text());boom(0,e.clientX,e.clientY)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('note').textContent='Copiado. Pégalo en un correo a lumpericacreativeworks@gmail.com'}catch(e){$('note').textContent='No se pudo copiar. Selecciona tu texto y mándalo a lumpericacreativeworks@gmail.com'}};
+})();
+</script>
+</body>
+</html>
